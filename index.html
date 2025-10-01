@@ -1,100 +1,48 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ừ thì tặng em trái tim</title>
+    <title>Happy Vietnamese Women's Day!</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
     <style>
+        /* --- General Setup & Theming --- */
+        :root {
+            --light-pink: #FFC0CB;
+            --deep-pink: #FF99CC;
+            --gold: #FFD700;
+            --rose-gold: #B76E79;
+            --white: #FFFFFF;
+            --dark-text: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, var(--light-pink), var(--deep-pink));
+            color: var(--dark-text);
+            overflow-x: hidden;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin: 0;
-            overflow: hidden;
+            padding: 2rem 1rem;
         }
 
-        .container {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .click-btn {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
-            transition: all 0.3s ease;
-            margin-bottom: 30px;
-        }
-
-        .click-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.4);
-        }
-
-        .click-btn:active {
-            transform: translateY(0);
-        }
-
-        .heart {
-            width: 100px;
-            height: 90px;
-            position: relative;
-            margin: 20px auto;
-            opacity: 0;
-            transform: scale(0);
-            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .heart.show {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .heart:before,
-        .heart:after {
-            content: '';
-            width: 52px;
-            height: 80px;
-            position: absolute;
-            left: 50px;
-            top: 0;
-            background: #ff6b6b;
-            border-radius: 50px 50px 0 0;
-            transform: rotate(-45deg);
-            transform-origin: 0 100%;
-            animation: heartbeat 1.5s infinite;
-        }
-
-        .heart:after {
-            left: 0;
-            transform: rotate(45deg);
-            transform-origin: 100% 100%;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: rotate(-45deg) scale(1); }
-            50% { transform: rotate(-45deg) scale(1.1); }
-        }
-
-        .heart:after {
-            animation: heartbeat2 1.5s infinite;
-        }
-
-        @keyframes heartbeat2 {
-            0%, 100% { transform: rotate(45deg) scale(1); }
-            50% { transform: rotate(45deg) scale(1.1); }
-        }
-
-        .floating-hearts {
+        /* --- Animation Containers (Petals, Sparkles, Fireworks) --- */
+        .animation-container {
             position: fixed;
             top: 0;
             left: 0;
@@ -104,123 +52,567 @@
             z-index: -1;
         }
 
-        .floating-heart {
+        .petal {
             position: absolute;
-            width: 20px;
-            height: 18px;
-            opacity: 0;
-            color: #ff6b6b;
-            font-size: 20px;
-            animation: float 3s linear;
+            top: -50px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 30px;
+            height: 30px;
+            opacity: 0.8;
+            animation: fall linear forwards;
         }
 
-        @keyframes float {
-            0% {
-                opacity: 1;
-                transform: translateY(0) rotate(0deg);
-            }
-            100% {
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: var(--white);
+            border-radius: 50%;
+            opacity: 0;
+            animation: shimmer 2s ease-in-out infinite;
+            box-shadow: 0 0 5px var(--white), 0 0 10px var(--white);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
                 opacity: 0;
-                transform: translateY(-200px) rotate(360deg);
             }
         }
 
-        .message {
-            color: #333;
-            font-size: 18px;
-            margin-top: 20px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
 
-        .message.show {
+        /* --- Layout & Components --- */
+        .page-wrapper {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            position: relative;
+            padding: 0 4rem; /* Space for vines */
+            margin-bottom: 2rem;
+        }
+
+        .header::before, .header::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            height: 150px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: fadeInVines 1s 0.5s ease-out forwards;
+        }
+
+        .header::before {
+            left: -30px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path d="M50 120 C 10 90, 10 30, 50 0" stroke="%23B76E79" stroke-width="2" fill="none"/><circle cx="55" cy="15" r="5" fill="%23FF99CC"/><circle cx="45" cy="40" r="7" fill="%23FFC0CB"/><circle cx="30" cy="70" r="6" fill="%23FF99CC"/></svg>');
+            transform: translateY(-50%) scaleX(-1);
+        }
+
+        .header::after {
+            right: -30px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path d="M50 120 C 10 90, 10 30, 50 0" stroke="%23B76E79" stroke-width="2" fill="none"/><circle cx="55" cy="15" r="5" fill="%23FF99CC"/><circle cx="45" cy="40" r="7" fill="%23FFC0CB"/><circle cx="30" cy="70" r="6" fill="%23FF99CC"/></svg>');
+        }
+        
+        @keyframes fadeInVines {
+            to { opacity: 0.6; }
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            font-weight: normal;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            line-height: 1.1;
+        }
+
+        .date-subtitle {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--white);
+            font-weight: 300;
+        }
+
+        /* --- Main Content Card --- */
+        .message-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .message-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .mini-btn {
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            margin-bottom: 0.7rem;
+            background: var(--gold);
+            color: var(--rose-gold);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.25);
+        }
+        .mini-btn:hover {
+            background: var(--rose-gold);
+            color: var(--white);
+        }
+
+        .cta-button {
+            font-family: 'Poppins', sans-serif;
+            background: var(--deep-pink);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 153, 204, 0.5);
+            position: relative;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 153, 204, 0.7);
+        }
+        .cta-button:active {
+            transform: translateY(0) scale(1);
+        }
+        .cta-button.disabled,
+        .cta-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* --- Image Gallery Section --- */
+        .gallery {
+            width: 100%;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--rose-gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 153, 204, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay {
             opacity: 1;
         }
+
+        .overlay i {
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* --- Click Animation Elements --- */
+        #paper-plane {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="white"><path d="M16.1 260.2c-22.6 12.9-20.5 47.3 3.6 57.3L160 376V479.3c0 18.1 14.6 32.7 32.7 32.7c9.7 0 18.9-4.3 25.1-11.8l62-74.3 123.9 51.6c18.9 7.9 40.8-4.5 43.9-24.7l64-416c1.9-12.1-3.4-24.3-13.5-31.2s-23.3-7.5-34-1.4l-448 256zm52.1 25.5L409.7 90.6 190.1 336l1.2 1L68.2 285.7zM403.3 425.4L236.7 355.9 450.8 116.6 403.3 425.4z"/></svg>');
+            background-size: contain;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1000;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0;
+            overflow: hidden; /* Ensure fireworks don't cause scrollbars */
+        }
+
+        .fireworks-container.active {
+            opacity: 1;
+            transition: opacity 0.1s;
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--white); /* Default, will be overridden */
+            border-radius: 50%;
+            opacity: 1;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .date-subtitle {
+                font-size: 1rem;
+            }
+
+            .message-card {
+                padding: 1.5rem;
+            }
+
+            .header::before, .header::after {
+                width: 60px;
+                height: 90px;
+            }
+            .header::before { left: -10px; }
+            .header::after { right: -10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .header {
+                padding: 0;
+            }
+            .header::before, .header::after {
+                display: none;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1 style="color: #333; margin-bottom: 30px;">💖 Nhấn vào đây đi 💖</h1>
-        
-        <button class="click-btn" onclick="showHeart()">
-            Nhấn vào đây! ❤️
-        </button>
-        
-        <div class="heart" id="heart"></div>
-        
-        <div class="message" id="message">
-            Tình yêu đã được gửi đi! 💕
-        </div>
+
+    <div class="animation-container" id="animation-container"></div>
+    <div class="fireworks-container" id="fireworks-container"></div>
+    <div id="paper-plane"></div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <h1 class="main-title">Happy Vietnamese Women's Day</h1>
+            <p class="date-subtitle">October 20th</p>
+        </header>
+
+        <main>
+            <section class="message-card">
+                <p>Wishing all the wonderful women in our lives a day filled with love, happiness, and joy. You are cherished and appreciated more than words can say.</p>
+                <button class="cta-button mini-btn" id="congrats-btn">Congrats!</button>
+                <p></p>
+                <button class="cta-button" id="send-wish-btn">Send a Wish</button>
+            </section>
+
+            <section class="gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1541233484325-78c3c7b237b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8fHx8fHx8MTY5OTc0Mjc1Nw&ixlib=rb-4.0.3&q=80&w=1080" alt="Ảnh 1">
+                        <div class="overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1565538815832-35817c1817e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb29tfDB8fHx8fHx8MTY5OTc0MjgxMQ&ixlib=rb-4.0.3&q=80&w=1080" alt="Ảnh 2">
+                        <div class="overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1599028495133-5242ff5b4e47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb29tfDB8fHx8fHx8MTY5OTc0Mjg2Ng&ixlib=rb-4.0.3&q=80&w=1080" alt="Ảnh 3">
+                        <div class="overlay"><i class="fas fa-heart"></i></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Made with love and appreciation.</p>
+        </footer>
     </div>
 
-    <div class="floating-hearts" id="floatingHearts"></div>
-
     <script>
-        let heartCount = 0;
+        document.addEventListener('DOMContentLoaded', () => {
+            const animationContainer = document.getElementById('animation-container');
+            const sendWishBtn = document.getElementById('send-wish-btn');
+            const fireworksContainer = document.getElementById('fireworks-container');
 
-        function showHeart() {
-            const heart = document.getElementById('heart');
-            const message = document.getElementById('message');
-            
-            // Hiển thị trái tim chính
-            heart.classList.add('show');
-            
-            // Hiển thị thông điệp
-            setTimeout(() => {
-                message.classList.add('show');
-            }, 300);
-            
-            // Tạo hiệu ứng trái tim bay
-            createFloatingHearts();
-            
-            // Đếm số lần nhấn
-            heartCount++;
-            updateMessage();
-            
-            // Ẩn trái tim sau 3 giây để có thể nhấn lại
-            setTimeout(() => {
-                heart.classList.remove('show');
-                message.classList.remove('show');
-            }, 2000);
-        }
+            const congratsBtn = document.getElementById('congrats-btn');
+            let isCongratsLocked = false;
 
-        function createFloatingHearts() {
-            const container = document.getElementById('floatingHearts');
-            const hearts = ['❤️', '💖', '💕', '💗', '💝'];
-            
-            for (let i = 0; i < 8; i++) {
+            congratsBtn.addEventListener('click', (e) => {
+                if (isCongratsLocked) return;
+                isCongratsLocked = true;
+                congratsBtn.disabled = true;
+                congratsBtn.classList.add('disabled');
+
+                const rect = e.target.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                // Hiệu ứng riêng cho nút nhỏ (có thể dùng lại hiệu ứng chính)
+                createConfettiBurst(x, y);
+                triggerFireworks(x, y);
+
                 setTimeout(() => {
-                    const floatingHeart = document.createElement('div');
-                    floatingHeart.className = 'floating-heart';
-                    floatingHeart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-                    
-                    // Vị trí ngẫu nhiên
-                    floatingHeart.style.left = Math.random() * 100 + '%';
-                    floatingHeart.style.animationDelay = Math.random() * 1 + 's';
-                    
-                    container.appendChild(floatingHeart);
-                    
-                    // Xóa sau khi animation kết thúc
-                    setTimeout(() => {
-                        container.removeChild(floatingHeart);
-                    }, 2000);
-                }, i * 100);
-            }
-        }
+                    isCongratsLocked = false;
+                    congratsBtn.disabled = false;
+                    congratsBtn.classList.remove('disabled');
+                }, 250);
+            });
 
-        function updateMessage() {
-            const message = document.getElementById('message');
-            const messages = [
-                'Em yêu anh Jack! 💕',
-                '+1 người xinh gái nhất NEU! 💖',
-                'Như này ổn chưa ạ! ✨',
-                'Hết nước chấm em nhé! 🌟',
-                'Yêu! 🌈'
+            // --- Animated Backgrounds ---
+            
+            // 1. Falling Rose Petals
+            const petalImages = [
+                'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 C 10 40, 10 70, 50 90 C 90 70, 90 40, 50 10 Z" fill="%23FFC0CB" opacity="0.9"/></svg>',
+                'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 C 20 30, 20 80, 50 90 C 80 80, 80 30, 50 10 Z" fill="%23FFFFFF" opacity="0.9"/></svg>'
             ];
-            // Lặp lại các thông điệp tuần tự
-            const idx = (heartCount - 1) % messages.length;
-            message.innerHTML = messages[idx];
-        }
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const petalType = petalImages[Math.floor(Math.random() * petalImages.length)];
+                petal.style.backgroundImage = `url("${petalType}")`;
+                
+                const size = Math.random() * 20 + 20; // 20px to 40px
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+
+                petal.style.left = `${Math.random() * 100}vw`;
+                const duration = Math.random() * 8 + 7; // 7s to 15s
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                
+                animationContainer.appendChild(petal);
+
+                setTimeout(() => {
+                    petal.remove();
+                }, duration * 1000 + 5000);
+            }
+
+            // 2. Background Sparkles
+            const sparkleColors = ['#FFD700', '#FFFFFF'];
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                sparkle.style.backgroundColor = color;
+                sparkle.style.boxShadow = `0 0 5px ${color}, 0 0 10px ${color}`;
+
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                sparkle.style.animationDuration = `${Math.random() * 1 + 1.5}s`; // 1.5s to 2.5s
+                
+                animationContainer.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2500);
+            }
+            
+            // Generate initial batch and then continuously
+            for (let i = 0; i < 30; i++) createPetal();
+            setInterval(createPetal, 700);
+            setInterval(createSparkle, 500);
+
+
+            // --- Button Click Animation ---
+            let isButtonLocked = false;
+            sendWishBtn.addEventListener('click', (e) => {
+                if (isButtonLocked) return;
+                isButtonLocked = true;
+                sendWishBtn.disabled = true;
+                sendWishBtn.classList.add('disabled');
+
+                const rect = e.target.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                // 1. Initial Confetti Burst
+                createConfettiBurst(x, y);
+
+                // 2. Launch Paper Plane
+                launchPaperPlane(x, y);
+
+                // 3. Trigger Fireworks Display (starting from button)
+                triggerFireworks(x, y);
+
+                // Mở form ở tab mới
+                window.open('https://forms.gle/your-form-link', '_blank');
+
+
+                // Thời gian khóa nút (tối thiểu bằng thời gian hiệu ứng)
+                setTimeout(() => {
+                    isButtonLocked = false;
+                    sendWishBtn.disabled = false;
+                    sendWishBtn.classList.remove('disabled');
+                }, 250);
+            });
+
+            function createConfettiBurst(x, y) {
+                const particleCount = 100;
+                const colors = ['#FF99CC', '#FFD700', '#FFFFFF'];
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    document.body.appendChild(particle);
+
+                    particle.style.position = 'absolute';
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.width = `${Math.random() * 8 + 4}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.borderRadius = '50%';
+                    particle.style.zIndex = '1001';
+                    particle.style.pointerEvents = 'none';
+                    
+                    const angle = Math.random() * 360;
+                    const radius = Math.random() * 250 + 500;
+                    const translateX = Math.cos(angle * Math.PI / 180) * radius;
+                    const translateY = Math.sin(angle * Math.PI / 180) * radius;
+
+                    particle.animate([
+                        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px)) scale(0)`, opacity: 0 }
+                    ], {
+                        duration: 20000,
+                        easing: 'cubic-bezier(0.1, 1, 0.5, 1)',
+                        fill: 'forwards'
+                    });
+
+                    setTimeout(() => particle.remove(), 800);
+                }
+            }
+
+            function launchPaperPlane(x, y) {
+                const plane = document.getElementById('paper-plane');
+                plane.style.left = `${x - 25}px`;
+                plane.style.top = `${y - 25}px`;
+                plane.style.opacity = '1';
+
+                plane.animate([
+                    { transform: 'rotate(-20deg) translate(0, 0) scale(0.8)', opacity: 1 },
+                    { transform: `rotate(20deg) translate(${window.innerWidth / 2}px, -${window.innerHeight / 1.5}px) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: 2500,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                });
+            }
+
+            function triggerFireworks(originX, originY) {
+                fireworksContainer.innerHTML = ''; // Clear previous fireworks
+                fireworksContainer.classList.add('active');
+
+                // Define more vibrant colors
+                const explosionColors = [
+                    '#FF00FF', '#FFD700', '#9370DB', '#FFFFFF', '#FF99CC',
+                    '#FF69B4', '#DA70D6', '#BA55D3', '#FFA07A', '#FF4500' // More vibrant colors
+                ];
+                
+                const initialBursts = 5; // Number of initial "rockets"
+                const particlesPerBurst = 120; // More particles for a denser explosion
+                const explosionRadius = 250; // Larger explosion radius
+                
+                for (let i = 0; i < initialBursts; i++) {
+                    setTimeout(() => {
+                        // Create a launcher element (for visual effect, if desired, but here just a container)
+                        const launcher = document.createElement('div');
+                        launcher.style.position = 'absolute';
+                        launcher.style.left = `${originX}px`;
+                        launcher.style.top = `${originY}px`;
+                        fireworksContainer.appendChild(launcher);
+
+                        for(let j = 0; j < particlesPerBurst; j++) {
+                            const particle = document.createElement('div');
+                            particle.className = 'firework-particle';
+                            particle.style.backgroundColor = explosionColors[Math.floor(Math.random() * explosionColors.length)];
+                            launcher.appendChild(particle);
+
+                            const angle = Math.random() * 360;
+                            const radius = Math.random() * explosionRadius + 50; // Min 50px radius
+                            const translateX = Math.cos(angle * Math.PI / 180) * radius;
+                            const translateY = Math.sin(angle * Math.PI / 180) * radius;
+                            
+                            particle.animate([
+                                { transform: 'scale(1)', opacity: 1, filter: 'brightness(1)' },
+                                { transform: `translate(${translateX}px, ${translateY}px) scale(0)`, opacity: 0, filter: 'brightness(0.5)' } // Fade brightness
+                            ], {
+                                duration: 1800 + Math.random() * 700, // Longer, slightly varied duration
+                                easing: 'cubic-bezier(0.1, 1, 0.5, 1)',
+                                delay: Math.random() * 300 // Stagger explosion
+                            });
+                        }
+                        setTimeout(() => launcher.remove(), 2500); // Clean up launcher div
+                    }, i * 150); // Stagger initial bursts
+                }
+
+                setTimeout(() => {
+                    fireworksContainer.classList.remove('active');
+                    fireworksContainer.innerHTML = ''; // Ensure all particles are removed
+                }, 3000 + initialBursts * 150); // Total duration of fireworks
+            }
+        });
     </script>
 </body>
 </html>
